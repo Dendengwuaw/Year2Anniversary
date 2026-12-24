@@ -249,7 +249,7 @@ window.START = function () {
         note.textContent = q.after;
         var next = el("button", "btn", at < Q.length ? "Next jewel" : "Finish my crown"); next.type = "button";
         next.onclick = function () { if (at < Q.length) ask(true); else finish(); };
-        if (q.reveal) { var r = picture({ photo: q.reveal, focus: q.focus }, ""); r.classList.add("reveal"); card.appendChild(r); }
+        if (q.reveal) { var r = picture({ photo: q.reveal, focus: q.focus }, ""); r.classList.add("reveal"); if (q.tall) r.classList.add("tall"); card.appendChild(r); }
         card.appendChild(next); next.focus({ preventScroll: true });
       };
       box.appendChild(b);
