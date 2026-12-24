@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#4c1158">
+<title>Two years of us</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 25 2 9l8 6 6-10 6 10 8-6-2 16z' fill='%23c4246a'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/elsie-swash-caps-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=19979ff4">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="hero-copy">
+    <h1 id="title">Two years of us</h1>
+    <p id="intro" role="status"></p>
+    <form class="gate" id="gate" autocomplete="off">
+      <input id="word" type="text" aria-label="The secret words" placeholder="The secret words" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
+      <button class="btn btn-gold" id="enter" type="submit">Open</button>
+    </form>
+  </div>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="cloud" viewBox="0 0 200 70"><path d="M22 70a22 22 0 0 1 2-44 30 30 0 0 1 52-10 34 34 0 0 1 60 8 24 24 0 0 1 36 14 17 17 0 0 1 6 32z" fill="#ffd9e8"/></symbol>
+      <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffd27a"/></linearGradient>
+      <symbol id="bush" viewBox="0 0 300 170" overflow="visible">
+        <path d="M0 170V62a44 44 0 0 1 66-26 46 46 0 0 1 78 22 40 40 0 0 1 62 28 36 36 0 0 1 52 34 34 34 0 0 1 42 50z" fill="#6d0f43"/>
+        <path d="M0 170v-62a40 40 0 0 1 56-14 42 42 0 0 1 68 20 36 36 0 0 1 58 24 30 30 0 0 1 44 32z" fill="#8e1450"/>
+        <g fill="#ff9dc4"><circle cx="34" cy="62" r="8"/><circle cx="88" cy="56" r="7"/><circle cx="128" cy="86" r="8"/><circle cx="180" cy="100" r="7"/><circle cx="232" cy="134" r="8"/><circle cx="22" cy="122" r="8"/><circle cx="76" cy="126" r="9"/><circle cx="138" cy="148" r="8"/></g>
+        <g fill="#ffd3e3"><circle cx="34" cy="62" r="3.500"/><circle cx="88" cy="56" r="3"/><circle cx="128" cy="86" r="3.500"/><circle cx="180" cy="100" r="3"/><circle cx="232" cy="134" r="3.500"/><circle cx="22" cy="122" r="3.500"/><circle cx="76" cy="126" r="4"/><circle cx="138" cy="148" r="3.500"/></g>
+      </symbol>
+    </defs>
+  </svg>
+  <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+  <svg class="cloud c1" viewBox="0 0 200 70" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="cloud c2" viewBox="0 0 200 70" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="cloud c3" viewBox="0 0 200 70" aria-hidden="true"><use href="#cloud"/></svg>
+  <svg class="hills h1" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90Q220 10 520 70T1200 50V260H0z" fill="#d63a7c"/></svg>
+  <div class="castle" id="castle" role="img" aria-label="A pink fairytale castle with blue roofs and golden spires"></div>
+  <svg class="hills h2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 116Q300 56 620 100T1200 84V260H0z" fill="#b51d62"/></svg>
+  <svg class="bush-l" viewBox="0 0 300 170" aria-hidden="true"><use href="#bush"/></svg>
+  <svg class="bush-r" viewBox="0 0 300 170" aria-hidden="true"><use href="#bush"/></svg>
+  <div class="flash" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="welcome lace" id="album" tabindex="-1">
+    <h2 id="welcome-title"></h2>
+    <p id="welcome-text"></p>
+  </section>
+
+  <div id="chapters"></div>
+
+  <div id="galleries"></div>
+
+  <section class="dream lace" id="dream" hidden></section>
+
+  <section class="game lace" id="game">
+    <h2>Earn your crown</h2>
+    <p class="lead">Every right answer sets a jewel. Wrong guesses are allowed, and you can keep trying. Fill the crown and something opens below.</p>
+    <svg class="crown" id="crown" viewBox="0 0 400 250" role="img" aria-label="Your crown"></svg>
+    <div class="card" id="card"></div>
+    <p class="sr" id="live" aria-live="polite"></p>
+  </section>
+
+  <section class="letter lace" id="letter">
+    <h2 id="letter-title" tabindex="-1">A sealed letter</h2>
+    <p class="lead" id="letter-hint">The seal only opens for someone wearing a finished crown.</p>
+    <button class="envelope" id="envelope" type="button" disabled aria-label="Open the letter">
+      <svg viewBox="0 0 400 260" aria-hidden="true">
+        <rect x="4" y="4" width="392" height="252" rx="12" fill="#ffd3e3"/>
+        <path d="M8 250 160 124M392 250 240 124" stroke="#f58cb4" stroke-width="4"/>
+        <path class="flap" d="M8 8h384L214 152q-14 11-28 0z" fill="#ffb3cf" stroke="#f58cb4" stroke-width="4" stroke-linejoin="round"/>
+        <g class="seal"><path d="M200 98c11-7 19 2 27 6s17 9 14 20 5 19-3 28-14 14-24 14-19 6-28-1-20-8-23-19 1-19 3-28 14-10 21-15 8-2 13-5z" fill="#c4246a"/><circle cx="200" cy="133" r="24" fill="none" stroke="#8e1450" stroke-width="3"/><path d="M200 149c-27-17-13-32 0-20 13-12 27 3 0 20z" fill="#ffb3cf"/></g>
+      </svg>
+    </button>
+    <article class="paper" id="paper" hidden tabindex="-1"></article>
+  </section>
+</main>
+
+<footer>
+  <p id="foot"></p>
+  <a href="#top">Back to the castle</a>
+</footer>
+
+<div class="stage" id="stage" aria-hidden="true"></div>
+<button class="music" id="music" type="button" hidden aria-pressed="false">Play our song</button>
+<dialog id="viewer" aria-label="Photo"><div id="viewer-body"></div><button class="btn btn-gold" type="button" id="viewer-close">Close</button></dialog>
+
+<noscript><p style="padding:2rem;text-align:center">This album needs JavaScript. Please open the link in your phone's normal browser.</p></noscript>
+<script src="vault.js?v=19979ff4"></script>
+<script src="magic.js?v=19979ff4"></script>
+<script src="app.js?v=19979ff4"></script>
+<script src="gate.js?v=19979ff4"></script>
+</body>
+</html>
