@@ -8,7 +8,7 @@
 <title>Two years of us</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 25 2 9l8 6 6-10 6 10 8-6-2 16z' fill='%23c4246a'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/elsie-swash-caps-400-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=4f8184a3">
+<link rel="stylesheet" href="style.css?v=a69cbdae">
 </head>
 <body>
 
@@ -19,7 +19,9 @@
     <form class="gate" id="gate" autocomplete="off">
       <input id="word" type="text" aria-label="The secret words" placeholder="The secret words" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go">
       <button class="btn btn-gold" id="enter" type="submit">Open</button>
+      <span class="hint" id="hint" role="alert"></span>
     </form>
+    <div class="packing" id="packing" hidden><div class="bar" role="progressbar" aria-label="Loading the album" aria-valuemin="0" aria-valuemax="100"><i></i></div><p id="packed"></p></div>
   </div>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -43,6 +45,7 @@
   <svg class="hills h2" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 116Q300 56 620 100T1200 84V260H0z" fill="#b51d62"/></svg>
   <svg class="bush-l" viewBox="0 0 300 170" aria-hidden="true"><use href="#bush"/></svg>
   <svg class="bush-r" viewBox="0 0 300 170" aria-hidden="true"><use href="#bush"/></svg>
+  <canvas class="sky boom" id="boom" aria-hidden="true"></canvas>
   <div class="flash" aria-hidden="true"></div>
 </header>
 
@@ -66,34 +69,39 @@
     <p class="sr" id="live" aria-live="polite"></p>
   </section>
 
-  <section class="letter lace" id="letter">
+  <section class="letter lace" id="letter" hidden>
     <h2 id="letter-title" tabindex="-1">A sealed letter</h2>
     <p class="lead" id="letter-hint">The seal only opens for someone wearing a finished crown.</p>
     <button class="envelope" id="envelope" type="button" disabled aria-label="Open the letter">
       <svg viewBox="0 0 400 260" aria-hidden="true">
         <rect x="4" y="4" width="392" height="252" rx="12" fill="#ffd3e3"/>
-        <path d="M8 250 160 124M392 250 240 124" stroke="#f58cb4" stroke-width="4"/>
+        <path class="flap-up" d="M8 8h384L214 152q-14 11-28 0z" fill="#ff9dc1" stroke="#f58cb4" stroke-width="4" stroke-linejoin="round"/>
+        <g class="sheet"><rect x="34" y="20" width="332" height="224" rx="6" fill="#fffafc"/><path d="M62 58h200M62 88h276M62 118h276M62 148h240" stroke="#ffc2d8" stroke-width="6" stroke-linecap="round"/></g>
+        <path d="M4 16 186 150q14 10 28 0L396 16V244a12 12 0 0 1-12 12H16a12 12 0 0 1-12-12z" fill="#ffd3e3"/>
+        <path d="M8 250 160 130M392 250 240 130" stroke="#f58cb4" stroke-width="4" stroke-linecap="round"/>
         <path class="flap" d="M8 8h384L214 152q-14 11-28 0z" fill="#ffb3cf" stroke="#f58cb4" stroke-width="4" stroke-linejoin="round"/>
         <g class="seal"><path d="M200 98c11-7 19 2 27 6s17 9 14 20 5 19-3 28-14 14-24 14-19 6-28-1-20-8-23-19 1-19 3-28 14-10 21-15 8-2 13-5z" fill="#c4246a"/><circle cx="200" cy="133" r="24" fill="none" stroke="#8e1450" stroke-width="3"/><path d="M200 149c-27-17-13-32 0-20 13-12 27 3 0 20z" fill="#ffb3cf"/></g>
       </svg>
     </button>
-    <article class="paper" id="paper" hidden tabindex="-1"></article>
   </section>
 </main>
 
-<footer>
+<footer hidden>
   <p id="foot"></p>
   <a href="#top">Back to the castle</a>
 </footer>
 
+<p class="tease" id="tease" role="status"></p>
 <div class="stage" id="stage" aria-hidden="true"></div>
-<button class="music" id="music" type="button" hidden aria-pressed="false">Play our song</button>
+<button class="music" id="music" type="button" hidden aria-label="Play our song"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-play" d="M8 5.2v13.600a1 1 0 0 0 1.500.86l11-6.800a1 1 0 0 0 0-1.720l-11-6.800A1 1 0 0 0 8 5.200z"/><path class="is-pause" d="M7.500 4.500h2A1.500 1.500 0 0 1 11 6v12a1.500 1.500 0 0 1-1.500 1.500h-2A1.500 1.500 0 0 1 6 18V6a1.500 1.500 0 0 1 1.500-1.500zM14.500 4.500h2A1.500 1.500 0 0 1 18 6v12a1.500 1.500 0 0 1-1.500 1.500h-2A1.500 1.500 0 0 1 13 18V6a1.500 1.500 0 0 1 1.500-1.500z"/></svg></button>
 <dialog id="viewer" aria-label="Photo"><div id="viewer-body"></div><button class="btn btn-gold" type="button" id="viewer-close">Close</button></dialog>
 
+<dialog class="reader" id="reader" aria-label="Your letter"><article class="paper" id="paper" tabindex="0"></article><button class="btn btn-gold" type="button" id="reader-close">Close the letter</button></dialog>
+
 <noscript><p style="padding:2rem;text-align:center">This album needs JavaScript. Please open the link in your phone's normal browser.</p></noscript>
-<script src="vault.js?v=4f8184a3"></script>
-<script src="magic.js?v=4f8184a3"></script>
-<script src="app.js?v=4f8184a3"></script>
-<script src="gate.js?v=4f8184a3"></script>
+<script src="vault.js?v=a69cbdae"></script>
+<script src="magic.js?v=a69cbdae"></script>
+<script src="app.js?v=a69cbdae"></script>
+<script src="gate.js?v=a69cbdae"></script>
 </body>
 </html>
